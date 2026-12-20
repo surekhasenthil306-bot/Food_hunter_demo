@@ -1,0 +1,1247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Food Hunter</title>
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #fffaf5;
+    color: #333;
+}
+
+/* HEADER */
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+}
+
+.logo {
+    color: #f26b21;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav a {
+    text-decoration: none;
+    color: #333;
+    margin: 0 12px;
+}
+
+nav a:hover {
+    color: #f26b21;
+}
+
+.login-btn, .main-btn {
+    background: #f26b21;
+    color: white;
+    border: none;
+    padding: 12px 22px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+    background: linear-gradient(120deg,#fff0df,#ffe0c2);
+    padding: 75px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero h1 {
+    font-size: 45px;
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.hero-image {
+    font-size: 120px;
+}
+
+/* SEARCH */
+
+.search-section {
+    text-align: center;
+    padding: 40px 20px;
+}
+
+.search-section h2 {
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.search-box {
+    width: 60%;
+    padding: 15px;
+    border: 2px solid #ffb77d;
+    border-radius: 8px;
+    font-size: 16px;
+}
+
+/* SECTIONS */
+
+.section {
+    padding: 35px 7%;
+}
+
+.section h2 {
+    color: #e85d04;
+    margin-bottom: 25px;
+}
+
+/* CATEGORIES */
+
+.categories {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.category {
+    background: white;
+    border: 1px solid #ffe0c2;
+    padding: 20px;
+    width: 140px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.category:hover {
+    background: #fff0df;
+    transform: translateY(-5px);
+}
+
+.category span {
+    font-size: 35px;
+}
+
+.category p {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+/* BUDGET */
+
+.budget-section {
+    background: #fff0df;
+    padding: 35px;
+    text-align: center;
+}
+
+.budget-section h2 {
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.budget-section select {
+    padding: 13px;
+    width: 220px;
+    border: 1px solid #f26b21;
+    border-radius: 7px;
+}
+
+/* FOOD CARDS */
+
+.food-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 25px;
+}
+
+.food-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: 0.3s;
+}
+
+.food-card:hover {
+    transform: translateY(-5px);
+}
+
+.food-image {
+    height: 150px;
+    background: #ffe5cf;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 75px;
+}
+
+.food-details {
+    padding: 18px;
+}
+
+.food-details h3 {
+    margin-bottom: 10px;
+}
+
+.rating {
+    color: #e85d04;
+    margin-bottom: 10px;
+}
+
+.price {
+    color: #e85d04;
+    font-size: 19px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.add-btn {
+    background: #f26b21;
+    color: white;
+    border: none;
+    width: 100%;
+    padding: 11px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+/* CART */
+
+.cart-section {
+    background: white;
+    margin: 35px 7%;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.cart-section h2 {
+    color: #e85d04;
+    margin-bottom: 20px;
+}
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+/* CHECKOUT */
+
+#checkoutPage {
+    display: none;
+    padding: 40px 7%;
+}
+
+.checkout-box {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 750px;
+    margin: auto;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+}
+
+.checkout-box h2 {
+    color: #e85d04;
+    margin-bottom: 25px;
+}
+
+.checkout-box h3 {
+    margin-top: 25px;
+    margin-bottom: 15px;
+    color: #e85d04;
+}
+
+.checkout-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.checkout-total {
+    background: #fff0df;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #e85d04;
+}
+
+.checkout-box label {
+    display: block;
+    margin: 15px 0;
+}
+
+.checkout-box textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ffb77d;
+    border-radius: 7px;
+    resize: vertical;
+}
+
+.checkout-box input[type="radio"] {
+    margin-right: 8px;
+}
+
+/* LOGIN */
+
+#loginPage {
+    display: none;
+    padding: 50px 20px;
+}
+
+.login-box {
+    background: white;
+    padding: 35px;
+    max-width: 420px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+}
+
+.login-box h2 {
+    color: #e85d04;
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    margin: 10px 0;
+    border: 1px solid #ffb77d;
+    border-radius: 7px;
+}
+
+.login-box button {
+    width: 100%;
+    margin-top: 15px;
+}
+
+.login-box p {
+    text-align: center;
+    margin-top: 18px;
+}
+
+.login-box a {
+    color: #e85d04;
+    cursor: pointer;
+}
+
+#registerFields {
+    display: none;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* FOOTER */
+
+footer {
+    background: #e85d04;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:700px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 8px;
+    }
+
+    .hero {
+        text-align: center;
+        justify-content: center;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .search-box {
+        width: 95%;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header id="mainHeader">
+
+    <div class="logo">FOOD HUNTER</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#food">Explore Food</a>
+        <a href="#cart">My Cart</a>
+    </nav>
+
+    <button class="login-btn" id="loginButton" onclick="showLogin()">
+        Student Login
+    </button>
+
+</header>
+
+
+<!-- MAIN WEBSITE -->
+
+<main id="mainPage">
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+            <h1>Good Food, Smart Choices!</h1>
+
+            <p>
+                Discover delicious food at student-friendly prices.
+                Find your favourite meals, explore new tastes
+                and enjoy affordable food with Food Hunter.
+            </p>
+
+            <button class="main-btn"
+            onclick="document.getElementById('food').scrollIntoView({behavior:'smooth'})">
+
+                Explore Food
+
+            </button>
+
+        </div>
+
+        <div class="hero-image">🍔🍕</div>
+
+    </section>
+
+
+    <!-- SEARCH -->
+
+    <section class="search-section">
+
+        <h2>What are you craving today?</h2>
+
+        <input type="text"
+        class="search-box"
+        id="searchInput"
+        placeholder="Search for food...">
+
+    </section>
+
+
+    <!-- CATEGORIES -->
+
+    <section class="section" id="categories">
+
+        <h2>Explore Categories</h2>
+
+        <div class="categories">
+
+            <div class="category" onclick="filterCategory('South Indian')">
+                <span>🥞</span>
+                <p>South Indian</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Fast Food')">
+                <span>🍔</span>
+                <p>Fast Food</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Healthy')">
+                <span>🥗</span>
+                <p>Healthy</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Snacks')">
+                <span>🍟</span>
+                <p>Snacks</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('Desserts')">
+                <span>🍰</span>
+                <p>Desserts</p>
+            </div>
+
+            <div class="category" onclick="filterCategory('All')">
+                <span>🍽️</span>
+                <p>All Food</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- BUDGET -->
+
+    <section class="budget-section">
+
+        <h2>Find Food Within Your Budget</h2>
+
+        <p>Select your budget to explore affordable food.</p>
+
+        <br>
+
+        <select id="budgetFilter">
+
+            <option value="all">Select Budget</option>
+            <option value="100">Below ₹100</option>
+            <option value="150">Below ₹150</option>
+            <option value="200">Below ₹200</option>
+            <option value="300">Below ₹300</option>
+
+        </select>
+
+    </section>
+
+
+    <!-- FOOD ITEMS -->
+
+    <section class="section" id="food">
+
+        <h2>Recommended For Students</h2>
+
+        <div class="food-container" id="foodContainer">
+
+            <div class="food-card" data-name="Idli" data-price="40" data-category="South Indian">
+                <div class="food-image">🥞</div>
+                <div class="food-details">
+                    <h3>Idli (3 Pieces)</h3>
+                    <p class="rating">⭐ 4.5 | Sample Rating</p>
+                    <p class="price">₹40</p>
+                    <button class="add-btn" onclick="addToCart('Idli (3 Pieces)',40)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Dosa" data-price="60" data-category="South Indian">
+                <div class="food-image">🥘</div>
+                <div class="food-details">
+                    <h3>Plain Dosa</h3>
+                    <p class="rating">⭐ 4.7 | Sample Rating</p>
+                    <p class="price">₹60</p>
+                    <button class="add-btn" onclick="addToCart('Plain Dosa',60)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Burger" data-price="120" data-category="Fast Food">
+                <div class="food-image">🍔</div>
+                <div class="food-details">
+                    <h3>Veg Burger</h3>
+                    <p class="rating">⭐ 4.3 | Sample Rating</p>
+                    <p class="price">₹120</p>
+                    <button class="add-btn" onclick="addToCart('Veg Burger',120)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Pizza" data-price="180" data-category="Fast Food">
+                <div class="food-image">🍕</div>
+                <div class="food-details">
+                    <h3>Veg Pizza</h3>
+                    <p class="rating">⭐ 4.6 | Sample Rating</p>
+                    <p class="price">₹180</p>
+                    <button class="add-btn" onclick="addToCart('Veg Pizza',180)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Salad" data-price="90" data-category="Healthy">
+                <div class="food-image">🥗</div>
+                <div class="food-details">
+                    <h3>Fresh Vegetable Salad</h3>
+                    <p class="rating">⭐ 4.8 | Sample Rating</p>
+                    <p class="price">₹90</p>
+                    <button class="add-btn" onclick="addToCart('Vegetable Salad',90)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Sandwich" data-price="80" data-category="Snacks">
+                <div class="food-image">🥪</div>
+                <div class="food-details">
+                    <h3>Veg Sandwich</h3>
+                    <p class="rating">⭐ 4.4 | Sample Rating</p>
+                    <p class="price">₹80</p>
+                    <button class="add-btn" onclick="addToCart('Veg Sandwich',80)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="French Fries" data-price="70" data-category="Snacks">
+                <div class="food-image">🍟</div>
+                <div class="food-details">
+                    <h3>French Fries</h3>
+                    <p class="rating">⭐ 4.2 | Sample Rating</p>
+                    <p class="price">₹70</p>
+                    <button class="add-btn" onclick="addToCart('French Fries',70)">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="food-card" data-name="Cake" data-price="100" data-category="Desserts">
+                <div class="food-image">🍰</div>
+                <div class="food-details">
+                    <h3>Chocolate Cake</h3>
+                    <p class="rating">⭐ 4.6 | Sample Rating</p>
+                    <p class="price">₹100</p>
+                    <button class="add-btn" onclick="addToCart('Chocolate Cake',100)">Add to Cart</button>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CART -->
+
+    <section class="cart-section" id="cart">
+
+        <h2>My Shopping Cart 🛒</h2>
+
+        <div id="cartItems">Your cart is empty.</div>
+
+        <div style="margin-top:20px;line-height:2;">
+
+            Food Total: ₹<span id="foodTotal">0</span><br>
+
+            Student Delivery Charge: ₹30
+
+            <h3>Grand Total: ₹<span id="grandTotal">0</span></h3>
+
+        </div>
+
+        <button class="main-btn" onclick="openCheckout()">
+            Proceed to Checkout
+        </button>
+
+    </section>
+
+</main>
+
+
+<!-- LOGIN PAGE -->
+
+<section id="loginPage">
+
+    <div class="login-box">
+
+        <h2 id="formTitle">Student Login</h2>
+
+        <div id="registerFields">
+
+            <input type="text" id="studentName" placeholder="Student Name">
+
+            <input type="text" id="collegeName" placeholder="College Name">
+
+            <input type="tel" id="mobile" placeholder="Mobile Number">
+
+        </div>
+
+        <input type="email" id="email" placeholder="College Email ID">
+
+        <input type="password" id="password" placeholder="Password">
+
+        <input type="password" id="confirmPassword"
+        class="hidden" placeholder="Confirm Password">
+
+        <button class="main-btn" onclick="handleAuth()" id="authButton">
+            Login
+        </button>
+
+        <p id="switchText">
+            New student? <a onclick="showRegister()">Register here</a>
+        </p>
+
+        <p>
+            <a onclick="showHome()">Back to Home</a>
+        </p>
+
+        <p style="font-size:12px;color:#888;">
+            Demo authentication only. No actual email verification.
+        </p>
+
+    </div>
+
+</section>
+
+
+<!-- CHECKOUT PAGE -->
+
+<section id="checkoutPage">
+
+    <div class="checkout-box">
+
+        <h2>Checkout Summary</h2>
+
+        <p>Review your selected food and delivery details.</p>
+
+        <h3>Selected Food Items</h3>
+
+        <div id="checkoutItems"></div>
+
+        <h3>Price Details</h3>
+
+        <div class="checkout-row">
+            <span>Food Total</span>
+            <span>₹<span id="checkoutFoodTotal">0</span></span>
+        </div>
+
+        <div class="checkout-row">
+            <span>Student Delivery Charge</span>
+            <span>₹30</span>
+        </div>
+
+        <div class="checkout-total">
+            Grand Total: ₹<span id="checkoutGrandTotal">0</span>
+        </div>
+
+        <h3>Emergency Requirement</h3>
+
+        <p>Is this an urgent food requirement?</p>
+
+        <label>
+            <input type="radio" name="emergency" value="yes"
+            onchange="showEmergencyReason()">
+            Yes, this is urgent.
+        </label>
+
+        <label>
+            <input type="radio" name="emergency" value="no" checked
+            onchange="showEmergencyReason()">
+            No, this is a normal order.
+        </label>
+
+        <div id="emergencyReason" class="hidden">
+
+            <label>
+                Please explain your requirement:
+            </label>
+
+            <textarea id="reason"
+            rows="4"
+            placeholder="Enter your reason here..."></textarea>
+
+        </div>
+
+        <h3>Estimated Delivery Information</h3>
+
+        <div class="checkout-row">
+            <span>Estimated Delivery Time</span>
+            <span>30–40 minutes (Demo)</span>
+        </div>
+
+        <div class="checkout-row">
+            <span>Delivery Charge</span>
+            <span>Fixed student charge</span>
+        </div>
+
+        <p style="margin-top:20px;color:#888;font-size:13px;">
+            Note: This is a demonstration checkout.
+            No actual order will be placed.
+            Delivery estimates are illustrative.
+        </p>
+
+        <br>
+
+        <button class="main-btn" onclick="backToShopping()">
+            Back to Shopping
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <h2>FOOD HUNTER</h2>
+
+    <p>Good Food. Fair Price. Reliable Delivery.</p>
+
+    <br>
+
+    <p>Student Food Discovery Platform | Demo Website</p>
+
+    <p>© 2026 Food Hunter. All Rights Reserved.</p>
+
+</footer>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+let cart = [];
+
+let isRegister = false;
+
+
+// SHOW LOGIN
+
+function showLogin() {
+
+    document.getElementById("mainPage").style.display = "none";
+    document.getElementById("checkoutPage").style.display = "none";
+    document.getElementById("loginPage").style.display = "block";
+
+    document.getElementById("mainHeader").style.display = "flex";
+
+    isRegister = false;
+
+    updateAuthForm();
+
+    window.scrollTo(0,0);
+
+}
+
+
+// SHOW REGISTER
+
+function showRegister() {
+
+    isRegister = true;
+
+    updateAuthForm();
+
+}
+
+
+// UPDATE LOGIN FORM
+
+function updateAuthForm() {
+
+    document.getElementById("formTitle").innerText =
+        isRegister ? "Student Registration" : "Student Login";
+
+    document.getElementById("registerFields").style.display =
+        isRegister ? "block" : "none";
+
+    document.getElementById("confirmPassword").classList.toggle(
+        "hidden", !isRegister
+    );
+
+    document.getElementById("authButton").innerText =
+        isRegister ? "Register" : "Login";
+
+    document.getElementById("switchText").innerHTML =
+        isRegister
+        ? 'Already registered? <a onclick="showLogin()">Login here</a>'
+        : 'New student? <a onclick="showRegister()">Register here</a>';
+
+}
+
+
+// LOGIN AND REGISTER
+
+function handleAuth() {
+
+    let email = document.getElementById("email").value.trim();
+
+    let password = document.getElementById("password").value;
+
+    if (!email || !password) {
+
+        alert("Please enter email and password.");
+
+        return;
+
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+        alert("Please enter a valid email address.");
+
+        return;
+
+    }
+
+    let users = JSON.parse(localStorage.getItem("foodHunterUsers") || "{}");
+
+    if (isRegister) {
+
+        let name = document.getElementById("studentName").value.trim();
+
+        let college = document.getElementById("collegeName").value.trim();
+
+        let mobile = document.getElementById("mobile").value.trim();
+
+        let confirm = document.getElementById("confirmPassword").value;
+
+        if (!name || !college || !mobile || !confirm) {
+
+            alert("Please fill all registration details.");
+
+            return;
+
+        }
+
+        if (!/^\d{10}$/.test(mobile)) {
+
+            alert("Enter a valid 10-digit mobile number.");
+
+            return;
+
+        }
+
+        if (password.length < 6) {
+
+            alert("Password must contain at least 6 characters.");
+
+            return;
+
+        }
+
+        if (password !== confirm) {
+
+            alert("Passwords do not match.");
+
+            return;
+
+        }
+
+        if (users[email]) {
+
+            alert("This email is already registered.");
+
+            return;
+
+        }
+
+        users[email] = {
+            name: name,
+            college: college,
+            mobile: mobile,
+            password: password
+        };
+
+        localStorage.setItem("foodHunterUsers",JSON.stringify(users));
+
+        alert("Registration successful! Please login.");
+
+        document.getElementById("email").value = email;
+
+        document.getElementById("password").value = "";
+
+        document.getElementById("confirmPassword").value = "";
+
+        showLogin();
+
+    }
+
+    else {
+
+        if (!users[email] || users[email].password !== password) {
+
+            alert("Invalid email or password. Please register first.");
+
+            return;
+
+        }
+
+        localStorage.setItem("foodHunterLoggedIn",email);
+
+        document.getElementById("loginButton").innerText =
+            "Hi, " + users[email].name;
+
+        alert("Welcome to Food Hunter, " + users[email].name + "!");
+
+        showHome();
+
+    }
+
+}
+
+
+// SHOW HOME
+
+function showHome() {
+
+    document.getElementById("mainPage").style.display = "block";
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("checkoutPage").style.display = "none";
+
+    window.scrollTo(0,0);
+
+}
+
+
+// ADD TO CART
+
+function addToCart(name,price) {
+
+    cart.push({
+        name:name,
+        price:price
+    });
+
+    updateCart();
+
+}
+
+
+// UPDATE CART
+
+function updateCart() {
+
+    let items = document.getElementById("cartItems");
+
+    let total = 0;
+
+    items.innerHTML = "";
+
+    if(cart.length === 0) {
+
+        items.innerHTML = "Your cart is empty.";
+
+    }
+
+    cart.forEach(function(item,index) {
+
+        total += item.price;
+
+        items.innerHTML += `
+
+        <div class="cart-item">
+
+            <span>${item.name} - ₹${item.price}</span>
+
+            <button onclick="removeItem(${index})">Remove</button>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("foodTotal").innerText = total;
+
+    document.getElementById("grandTotal").innerText =
+        total + (cart.length > 0 ? 30 : 0);
+
+}
+
+
+// REMOVE ITEM
+
+function removeItem(index) {
+
+    cart.splice(index,1);
+
+    updateCart();
+
+}
+
+
+// SEARCH
+
+document.getElementById("searchInput").addEventListener("input",function() {
+
+    let search = this.value.toLowerCase();
+
+    document.querySelectorAll(".food-card").forEach(function(card) {
+
+        card.style.display =
+            card.dataset.name.toLowerCase().includes(search)
+            ? "block" : "none";
+
+    });
+
+});
+
+
+// BUDGET FILTER
+
+document.getElementById("budgetFilter").addEventListener("change",function() {
+
+    let budget = this.value;
+
+    document.querySelectorAll(".food-card").forEach(function(card) {
+
+        let price = Number(card.dataset.price);
+
+        card.style.display =
+            budget === "all" || price < Number(budget)
+            ? "block" : "none";
+
+    });
+
+});
+
+
+// CATEGORY FILTER
+
+function filterCategory(category) {
+
+    document.getElementById("budgetFilter").value = "all";
+
+    document.getElementById("searchInput").value = "";
+
+    document.querySelectorAll(".food-card").forEach(function(card) {
+
+        card.style.display =
+            category === "All" ||
+            card.dataset.category === category
+            ? "block" : "none";
+
+    });
+
+    document.getElementById("food").scrollIntoView({
+        behavior:"smooth"
+    });
+
+}
+
+
+// OPEN CHECKOUT
+
+function openCheckout() {
+
+    if(cart.length === 0) {
+
+        alert("Please add food items to your cart first.");
+
+        return;
+
+    }
+
+    let total = 0;
+
+    let items = document.getElementById("checkoutItems");
+
+    items.innerHTML = "";
+
+    cart.forEach(function(item) {
+
+        total += item.price;
+
+        items.innerHTML += `
+
+        <div class="checkout-row">
+
+            <span>${item.name}</span>
+
+            <span>₹${item.price}</span>
+
+        </div>
+
+        `;
+
+    });
+
+    document.getElementById("checkoutFoodTotal").innerText = total;
+
+    document.getElementById("checkoutGrandTotal").innerText = total + 30;
+
+    document.getElementById("mainPage").style.display = "none";
+
+    document.getElementById("loginPage").style.display = "none";
+
+    document.getElementById("checkoutPage").style.display = "block";
+
+    document.getElementById("mainHeader").style.display = "none";
+
+    window.scrollTo(0,0);
+
+}
+
+
+// EMERGENCY REASON
+
+function showEmergencyReason() {
+
+    let selected = document.querySelector(
+        'input[name="emergency"]:checked'
+    ).value;
+
+    document.getElementById("emergencyReason").classList.toggle(
+        "hidden", selected !== "yes"
+    );
+
+}
+
+
+// BACK TO SHOPPING
+
+function backToShopping() {
+
+    document.getElementById("checkoutPage").style.display = "none";
+
+    document.getElementById("mainPage").style.display = "block";
+
+    document.getElementById("mainHeader").style.display = "flex";
+
+    window.scrollTo(0,0);
+
+}
+
+
+// RESTORE DEMO LOGIN
+
+let loggedIn = localStorage.getItem("foodHunterLoggedIn");
+
+let savedUsers = JSON.parse(
+    localStorage.getItem("foodHunterUsers") || "{}"
+);
+
+if(loggedIn && savedUsers[loggedIn]) {
+
+    document.getElementById("loginButton").innerText =
+        "Hi, " + savedUsers[loggedIn].name;
+
+}
+
+</script>
+
+</body>
+
+</html>
